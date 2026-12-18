@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cafe.name }} | Cafe House{% endblock %}
+
+{% block extra_head %}
+<style>
+    .cafe-profile {
+        overflow: hidden;
+        border: 1px solid rgba(56, 41, 31, .07);
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+    }
+    .profile-hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(32px, 7vw, 72px);
+        color: white;
+        background:
+            radial-gradient(circle at 88% 20%, rgba(221, 175, 130, .25), transparent 19rem),
+            linear-gradient(135deg, #533a29, #2d2119);
+    }
+    .profile-hero::after {
+        position: absolute;
+        right: -70px;
+        bottom: -180px;
+        width: 360px;
+        height: 360px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 50%;
+        content: "";
+    }
+    .profile-hero .eyebrow { position: relative; z-index: 1; }
+    .profile-hero h1 {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 0 14px;
+        color: white;
+        font-size: clamp(40px, 8vw, 76px);
+        line-height: 1.02;
+    }
+    .profile-subtitle { position: relative; z-index: 1; margin: 0; color: #ead9c9; font-size: 16px; }
+    .profile-content { padding: clamp(24px, 5vw, 48px); }
+    .profile-content h2 { margin-bottom: 22px; }
+    .profile-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .profile-fact {
+        min-height: 138px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: #fff;
+    }
+    .profile-fact-label {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+    .profile-fact-value { color: var(--coffee); font-size: 19px; font-weight: 750; line-height: 1.4; }
+    .profile-actions { margin-top: 28px; }
+    @media (max-width: 700px) {
+        .profile-facts { grid-template-columns: 1fr; }
+        .profile-fact { min-height: auto; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+    <article class="cafe-profile">
+        <header class="profile-hero">
+            <p class="eyebrow">Welcome to</p>
+            <h1>{{ cafe.name }}</h1>
+            <p class="profile-subtitle">A little comfort, one cup at a time.</p>
+        </header>
+
+        <section class="profile-content" aria-labelledby="visit-heading">
+            <h2 id="visit-heading">Plan your visit</h2>
+            <div class="profile-facts">
+                <div class="profile-fact">
+                    <span class="profile-fact-label">Opening time</span>
+                    <span class="profile-fact-value">{{ cafe.opening_time|time:"g:i A" }}</span>
+                </div>
+                <div class="profile-fact">
+                    <span class="profile-fact-label">Closing time</span>
+                    <span class="profile-fact-value">{{ cafe.closing_time|time:"g:i A" }}</span>
+                </div>
+                <div class="profile-fact">
+                    <span class="profile-fact-label">Location</span>
+                    <span class="profile-fact-value">{{ cafe.location }}</span>
+                </div>
+            </div>
+
+            <div class="actions profile-actions">
+                <a class="button button-secondary" href="{% url 'cafe-list' %}">Back to all cafes</a>
+                <a class="button" href="{% url 'cafe-update' cafe.pk %}">Edit cafe details</a>
+            </div>
+        </section>
+    </article>
+</main>
+{% endblock %}

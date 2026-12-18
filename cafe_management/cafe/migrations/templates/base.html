@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cafe Details{% endblock %}</title>
+    <style>
+        :root { --coffee: #5c3a21; --cream: #f6efe7; --orange: #c77d3c; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #33251c;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fffaf4, var(--cream));
+        }
+        main { width: min(920px, calc(100% - 32px)); margin: 48px auto; }
+        h1 { color: var(--coffee); }
+        a { color: #8b4e23; }
+        .panel {
+            padding: 32px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 18px 50px rgba(92, 58, 33, 0.12);
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+        .button, button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            background: var(--orange);
+            font: inherit;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        button { width: auto; }
+        .button-secondary { color: var(--coffee); background: var(--cream); }
+        .card {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            overflow: hidden;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 18px 50px rgba(92, 58, 33, 0.12);
+        }
+        .details, .editor { padding: 42px; }
+        .details { color: white; background: var(--coffee); }
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #edcda9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .details h1 { margin: 0 0 32px; color: white; font-size: clamp(36px, 7vw, 58px); }
+        .detail-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .detail-row strong { display: block; margin-bottom: 4px; color: #edcda9; font-size: 13px; }
+        .icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            flex: 0 0 38px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--orange);
+        }
+        .editor h2 { margin-top: 0; }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d9cbbd;
+            border-radius: 8px;
+            font: inherit;
+        }
+        label { display: block; margin-bottom: 7px; font-weight: bold; }
+        form p { margin: 0 0 18px; }
+        .errorlist { color: #a33c2b; padding: 0; list-style: none; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #eee4da; }
+        th { color: var(--coffee); }
+        @media (max-width: 650px) {
+            main { margin: 24px auto; }
+            .panel { padding: 22px; overflow-x: auto; }
+            th, td { padding: 10px 7px; }
+        }
+        @media (max-width: 700px) {
+            .card { grid-template-columns: 1fr; }
+            .details, .editor { padding: 28px; }
+        }
+    </style>
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>

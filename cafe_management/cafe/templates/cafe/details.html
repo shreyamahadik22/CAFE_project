@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Cafe Details{% endblock %}
+
+{% block content %}
+    <main class="container">
+        <section class="card">
+            <div class="details">
+                <p class="eyebrow">Welcome to</p>
+                <h1>{{ cafe.name|default:"Your Cafe" }}</h1>
+
+                <div class="detail-row">
+                    <span class="icon" aria-hidden="true">O</span>
+                    <div>
+                        <strong>Opening Time</strong>
+                        {{ cafe.opening_time|time:"g:i A"|default:"Not set" }}
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <span class="icon" aria-hidden="true">C</span>
+                    <div>
+                        <strong>Closing Time</strong>
+                        {{ cafe.closing_time|time:"g:i A"|default:"Not set" }}
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <span class="icon" aria-hidden="true">L</span>
+                    <div>
+                        <strong>Location</strong>
+                        {{ cafe.location|default:"Not set" }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor">
+                <p class="eyebrow">Manage your place</p>
+                <h2>Cafe Details</h2>
+                <p class="muted">Update your cafe's hours and location whenever they change.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="actions">
+                        <button type="submit">Save details</button>
+                        <a class="button button-secondary" href="{% url 'cafe-list' %}">All cafes</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}

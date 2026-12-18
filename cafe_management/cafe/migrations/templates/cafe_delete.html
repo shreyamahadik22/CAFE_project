@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ cafe.name }}{% endblock %}
+
+{% block content %}
+<main>
+    <section class="panel">
+        <p class="eyebrow">Cafe management</p>
+        <h1>Delete cafe</h1>
+        <p>Are you sure you want to delete <strong>{{ cafe.name }}</strong>?</p>
+        <p class="page-intro">This will permanently remove its opening hours and location. This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button class="button-danger" type="submit">Yes, delete cafe</button>
+                <a class="button button-secondary" href="{% url 'cafe-list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

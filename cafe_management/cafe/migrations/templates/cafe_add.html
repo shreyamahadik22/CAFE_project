@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Add a Cafe{% endblock %}
+
+{% block content %}
+<main>
+    <section class="panel">
+        <p class="eyebrow">Grow your cafe list</p>
+        <h1>Add a cafe</h1>
+        <p class="page-intro">Add the details visitors need to find you and know when you're open.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button type="submit">Save cafe</button>
+                <a class="button button-secondary" href="{% url 'cafe-list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

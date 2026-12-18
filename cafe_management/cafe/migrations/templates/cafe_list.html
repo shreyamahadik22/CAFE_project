@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Cafe List{% endblock %}
+
+{% block content %}
+<main>
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Find your next cup</p>
+                <h1>Our cafes</h1>
+                <p class="page-intro">Hours, locations, and all the details in one place.</p>
+            </div>
+            <a class="button" href="{% url 'cafe-add' %}">＋ Add a cafe</a>
+        </div>
+
+        {% if cafes %}
+            <div class="cafe-grid">
+                {% for cafe in cafes %}
+                    <article class="cafe-item">
+                        <h2><a href="{% url 'cafe-page' cafe.pk %}">{{ cafe.name }}</a></h2>
+                        <p class="location">{{ cafe.location }}</p>
+                        <div class="hours"><span>Opens</span><strong>{{ cafe.opening_time|time:"g:i A" }}</strong></div>
+                        <div class="hours"><span>Closes</span><strong>{{ cafe.closing_time|time:"g:i A" }}</strong></div>
+                        <div class="item-actions">
+                            <a href="{% url 'cafe-page' cafe.pk %}">View cafe</a>
+                            <a href="{% url 'cafe-update' cafe.pk %}">Edit details</a>
+                            <a href="{% url 'cafe-delete' cafe.pk %}">Delete</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h2>No cafes yet</h2>
+                <p>Add your first cafe to show its hours and location here.</p>
+                <a class="button" href="{% url 'cafe-add' %}">Add your first cafe</a>
+            </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
